@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+/* 색은 변수 하나로 관리한다. 밝은 화면과 어두운 화면이 같은 이름을 쓴다. */
+:root {
+  --bg: #f4f4f1;
+  --surface: #ffffff;
+  --sunken: #e8e8e3;
+  --ink: #16181b;
+  --ink-2: #3f444b;
+  --muted: #5b6068;
+  --line: #e1e1dc;
+  --line-strong: #d5d5cf;
+  --accent: #1e6b47;
+  --accent-ink: #ffffff;
+  --accent-soft: #eaf2ed;
+  --accent-soft-ink: #14502f;
+  --chip: #f0f0ec;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121416;
+    --surface: #1a1d20;
+    --sunken: #23272b;
+    --ink: #ecede9;
+    --ink-2: #c4c7c2;
+    --muted: #9ea3a0;
+    --line: #2a2e32;
+    --line-strong: #383d42;
+    --accent: #4fae7f;
+    --accent-ink: #0d1a13;
+    --accent-soft: #1b2c23;
+    --accent-soft-ink: #a8dcbf;
+    --chip: #24282c;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-sunken: var(--sunken);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-soft-ink: var(--accent-soft-ink);
+  --color-chip: var(--chip);
+  --font-sans: "IBM Plex Sans KR", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+html {
+  background: var(--bg);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  font-family: var(--font-sans);
+  word-break: keep-all;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
