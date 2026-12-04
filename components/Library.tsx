@@ -23,7 +23,7 @@ type Post = {
 
 const posts = postsData as Post[];
 const PAGE = 30;
-const REPO_URL = process.env.NEXT_PUBLIC_REPO_URL ?? "";
+const REPO_URL = process.env.NEXT_PUBLIC_REPO_URL ?? "https://github.com/Echill27/bookmark-library";
 
 const TIER_LABEL: Record<Tier, string> = { A: "필독", B: "참고", C: "패스" };
 const TIER_OPTIONS: { key: Tier | "all"; label: string }[] = [
