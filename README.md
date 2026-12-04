@@ -22,6 +22,14 @@ GitHub 웹 화면에서 `source` 폴더를 열고 **Add file → Upload files**�
 
 저장하면 Actions가 다시 돌아 반영합니다.
 
+## 메인 바로가기 버튼
+
+검색창 위에 따로 보이는 버튼은 `data/featured.json`에서 관리합니다. 항목을 하나 더 적으면 버튼이 하나 더 생깁니다.
+
+```json
+{ "title": "버튼 제목", "desc": "한 줄 설명", "source": "만든 곳", "url": "https://..." }
+```
+
 ## 분류 기준
 
 - **필독**: 스킬(SKILL.md, CLAUDE.md, 플러그인)이나 프롬프트·지침 원문을 다루는 글, AI에게 일 시키는 요령을 담은 글, Claude·Codex·ChatGPT에 바로 넣어 쓰는 자료

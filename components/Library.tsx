@@ -3,6 +3,7 @@
 import { useDeferredValue, useEffect, useMemo, useState } from "react";
 import postsData from "@/data/posts.json";
 import meta from "@/data/meta.json";
+import featured from "@/data/featured.json";
 
 type Tier = "A" | "B" | "C";
 type Post = {
@@ -152,6 +153,35 @@ export default function Library() {
           <p className="max-w-[62ch] text-base leading-relaxed text-muted">
             X에 저장한 글을 필독, 참고, 패스로 나눴습니다. 키워드를 누르거나 검색해서 찾아 읽으세요.
           </p>
+
+          {featured.length > 0 && (
+            <div className="flex flex-wrap gap-3">
+              {featured.map((f) => (
+                <a
+                  key={f.url}
+                  href={f.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex min-h-[72px] flex-[1_1_420px] items-center justify-between gap-4 rounded-xl border border-accent/40 bg-accent-soft px-5 py-4 transition-colors hover:border-accent active:translate-y-px md:max-w-[640px]"
+                >
+                  <span className="flex min-w-0 flex-col gap-1">
+                    <span className="text-base font-bold text-accent-soft-ink">
+                      {f.title} <span className="text-[13px] font-medium opacity-75">· {f.source}</span>
+                    </span>
+                    <span className="text-sm leading-relaxed text-accent-soft-ink/85">
+                      {f.desc}
+                    </span>
+                  </span>
+                  <span className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-lg bg-accent px-4 text-sm font-semibold text-accent-ink">
+                    열기
+                    <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                      <path d="M7 17 17 7M8 7h9v9" />
+                    </svg>
+                  </span>
+                </a>
+              ))}
+            </div>
+          )}
 
           <div className="flex flex-wrap items-stretch gap-3">
             <label className="flex min-h-[52px] flex-[999_1_420px] items-center gap-2.5 rounded-xl border border-line-strong bg-surface px-4 focus-within:border-accent">
